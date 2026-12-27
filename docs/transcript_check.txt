@@ -1,0 +1,29 @@
+$ denialtrail check examples/appeal_887723387430462.txt --claim 887723387430462 --line 4
+checking the letter against claim 887723387430462, line 4: medical necessity (code N)
+
+   1              Dear Medicare Redetermination Unit,
+   2 CONTRADICTED We are writing to appeal the denial of line 4 on claim 887723387430462 for mechanical traction
+                  (CPT 97012) provided on 01/25/2009.
+                  -> "01/25/2009": the claim's date of service is 2009-01-24
+   3 CONTRADICTED The line was denied as a duplicate service.
+                  -> "duplicate": record: line 4: medical necessity (code N)
+   4 UNSUPPORTED  The patient has a documented history of lumbar disc displacement that failed six weeks of
+                  conservative therapy, and traction is medically necessary to restore function.
+                  -> "is medically necessary": needs clinical documentation; a claim can't show medical
+                     necessity
+                  -> "documented": needs clinical documentation
+                  -> "history of": needs clinical history
+   5 UNSUPPORTED  The diagnosis on the claim, ICD-9 722.0, supports the service.
+                  -> "supports the service": needs a coverage judgment; a code on the claim can't show it
+                     supports the service
+   6 ok           The patient has no other insurance, and Medicare paid $20.00 for the massage therapy on line
+                  5.
+   7 UNSUPPORTED  Traction was billed at $85.00, and the progress notes are enclosed.
+                  -> "$85.00": billed charges aren't in this claim file
+                  -> "progress notes": needs clinical documentation
+                  -> "enclosed": needs the attachment itself
+   8 ok           We respectfully request that you reprocess line 4 for payment.
+   9              Sincerely,
+
+5 of 9 sentences need a fix before this goes out: 2 contradicted by the claim,
+3 the claim can't back up. 2 match the record.

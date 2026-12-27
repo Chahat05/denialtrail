@@ -1,0 +1,25 @@
+$ denialtrail draft 887723387430462 --line 4
+Re: request for redetermination, claim 887723387430462, line 4.
+Beneficiary 0002F28CE057345B, date of service 2009-01-24.
+Line 4 for HCPCS 97012 was processed with code N (Medically unnecessary).
+The line points to ICD-9 diagnosis 722.0.
+We ask that this line be reconsidered.
+
+attach before sending (the claim can't supply these):
+  - clinical notes for 2009-01-24 supporting diagnosis 722.0 for HCPCS 97012
+
+$ denialtrail remit examples/remit_synthetic.835
+read 5 service lines from examples/remit_synthetic.835: 5 match a loaded claim line, 4 are denials by CARC/RARC
+
+$ denialtrail claim 887233389282840
+claim 887233389282840   patient 002D423A942D9005   date of service 2009-11-17   [q1]
+  claim diagnoses: 36552
+
+  ln HCPCS  code status                       allowed    paid  deduct  coins  primary  line dx   NPI
+  1  92012  A    allowed                       $70.00  $60.00  $60.00 $10.00    $0.00  36511     6585316279
+  2  J9035  C    denied: non-covered servic     $0.00   $0.00   $0.00  $0.00    $0.00  36511     6585316279
+  3  G8447  O    denied: reporting-only qua     $0.00   $0.00   $0.00  $0.00    $0.00  36511     6585316279
+  4  92250  C    denied: medical necessity      $0.00   $0.00   $0.00  $0.00    $0.00  36511     6585316279
+  line 2: C = Non-covered care; likely CO-96 / PR-96; next: patient responsibility only with a valid signed ABN, which the claim data can't show
+  line 3: O = Other; likely CO-246; next: nothing to recover: CPT II (####F) and G8xxx codes report quality data and aren't paid
+  line 4: 835 says CO-50 (processing code C = Non-covered care disagrees); next: appeal with the clinical notes that support the diagnosis on the line; the claim alone can't prove it

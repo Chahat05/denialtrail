@@ -1,0 +1,385 @@
+{
+ "set": "held-out 1",
+ "sentences": 53,
+ "should_flag": 23,
+ "flag_recall": 1.0,
+ "flag_precision": 0.9583333333333334,
+ "missed": 0,
+ "false_flags": 1,
+ "contradicted_found": 4,
+ "contradicted_total": 4,
+ "exact": 0.9811320754716981,
+ "rows": [
+  {
+   "letter": "H1",
+   "sentence": "Dear Appeals Department,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H1",
+   "sentence": "Please accept this request for redetermination of claim number 887253384806217.",
+   "want": "S",
+   "got": "S",
+   "why": "887253384806217: this claim"
+  },
+  {
+   "letter": "H1",
+   "sentence": "On April 10, 2010, Dr. Patel performed a lumbar myelogram with fluoroscopic guidance (CPT 62284 and 77003).",
+   "want": "U",
+   "got": "U",
+   "why": "Dr. Patel: needs a provider or patient name, which this claim file doesn't carry"
+  },
+  {
+   "letter": "H1",
+   "sentence": "The second unit of 77003 on line 3 was denied for lack of medical necessity.",
+   "want": "U",
+   "got": "U",
+   "why": "second unit: needs units, modifiers or time, which this claim file doesn't carry"
+  },
+  {
+   "letter": "H1",
+   "sentence": "Fluoroscopic guidance was required to safely access the intrathecal space given the patient's severe spinal stenosis.",
+   "want": "U",
+   "got": "U",
+   "why": "severe: needs clinical history"
+  },
+  {
+   "letter": "H1",
+   "sentence": "The patient's diagnosis, ICD-9 721.3, is listed on the claim.",
+   "want": "S",
+   "got": "S",
+   "why": "721.3: on the claim"
+  },
+  {
+   "letter": "H1",
+   "sentence": "Medicare already paid $550.00 for the myelogram itself.",
+   "want": "S",
+   "got": "S",
+   "why": "$550.00: matches an amount on the claim"
+  },
+  {
+   "letter": "H1",
+   "sentence": "Line 3 is a separate and distinct service from line 2.",
+   "want": "U",
+   "got": "U",
+   "why": "separate and distinct service: needs documentation that it was a separate service (the record has the same code on claim 887253384806217 line 2)"
+  },
+  {
+   "letter": "H1",
+   "sentence": "We look forward to your favorable decision.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H2",
+   "sentence": "RE: Claim 887323388028359, beneficiary 00326424F9BA8D5B",
+   "want": "S",
+   "got": "S",
+   "why": "887323388028359: this claim; 00326424F9BA8D5B: this patient"
+  },
+  {
+   "letter": "H2",
+   "sentence": "We received a remittance dated December 2, 2008 denying the IV infusion billed under CPT 96365.",
+   "want": "U",
+   "got": "U",
+   "why": "December 2, 2008: this date isn't a date of service, and the claim file only holds service dates"
+  },
+  {
+   "letter": "H2",
+   "sentence": "The denial reason given was CO-16, missing information.",
+   "want": "U",
+   "got": "U",
+   "why": "CO-16: the record's code is 'Other' (reason not in the data) (code O); the claim file doesn't say why"
+  },
+  {
+   "letter": "H2",
+   "sentence": "The patient is receiving treatment for prostate cancer (ICD-9 185) and requires hydration with each chemotherapy cycle.",
+   "want": "U",
+   "got": "U",
+   "why": "receiving treatment prostate cancer requires hydration: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "H2",
+   "sentence": "The infusion lasted 75 minutes, as noted in the nursing record.",
+   "want": "U",
+   "got": "U",
+   "why": "75 minutes: needs units, modifiers or time, which this claim file doesn't carry"
+  },
+  {
+   "letter": "H2",
+   "sentence": "We have corrected the claim and are resubmitting it with this letter.",
+   "want": "U",
+   "got": "U",
+   "why": "corrected the claim: needs a corrected claim, which this file can't show"
+  },
+  {
+   "letter": "H2",
+   "sentence": "The date of service was 11/12/2008.",
+   "want": "S",
+   "got": "S",
+   "why": "11/12/2008: date of service 2008-11-12"
+  },
+  {
+   "letter": "H2",
+   "sentence": "Kindly process this claim for payment.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H3",
+   "sentence": "Hello,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H3",
+   "sentence": "I am writing regarding claim 887053386227339 for an office visit on May 22, 2009.",
+   "want": "S",
+   "got": "S",
+   "why": "May 22, 2009: date of service 2009-05-22; 887053386227339: this claim"
+  },
+  {
+   "letter": "H3",
+   "sentence": "Medicare denied the visit, CPT 99214, stating that another insurer should pay first.",
+   "want": "C",
+   "got": "C",
+   "why": "99214: claim HCPCS codes are 99213"
+  },
+  {
+   "letter": "H3",
+   "sentence": "The patient retired in 2007 and her employer group health plan ended at that time.",
+   "want": "U",
+   "got": "U",
+   "why": "retired employer group health plan ended: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "H3",
+   "sentence": "Therefore Medicare is the primary payer for this date of service.",
+   "want": "C",
+   "got": "C",
+   "why": "Medicare is the primary: the claim shows another payer (primary payer amount or an MSP code)"
+  },
+  {
+   "letter": "H3",
+   "sentence": "A copy of the termination letter from the employer plan is attached.",
+   "want": "U",
+   "got": "U",
+   "why": "copy of: needs the attachment itself"
+  },
+  {
+   "letter": "H3",
+   "sentence": "The visit addressed the patient's diabetes, diagnosis code 250.42.",
+   "want": "S",
+   "got": "S",
+   "why": "250.42: on the claim"
+  },
+  {
+   "letter": "H3",
+   "sentence": "Please update the beneficiary's coordination of benefits record and reprocess the claim.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H3",
+   "sentence": "Thank you for your help.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H4",
+   "sentence": "To the Medicare Redetermination Unit:",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H4",
+   "sentence": "This is an appeal of the medical necessity denial for CPT 93325 on claim 887113386079924.",
+   "want": "S",
+   "got": "S",
+   "why": "887113386079924: this claim; 93325: on the claim; medical necessity: record: medical necessity (code N)"
+  },
+  {
+   "letter": "H4",
+   "sentence": "The Doppler color flow mapping was performed with a stress echocardiogram (CPT 93350) on September 5, 2008.",
+   "want": "S",
+   "got": "U",
+   "why": "doppler color flow mapping: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "H4",
+   "sentence": "Color flow Doppler is necessary to evaluate the severity of the patient's aortic valve disease, ICD-9 395.9.",
+   "want": "U",
+   "got": "U",
+   "why": "necessary to evaluate: needs clinical documentation; a claim can't show medical necessity"
+  },
+  {
+   "letter": "H4",
+   "sentence": "No other insurance covers this patient.",
+   "want": "C",
+   "got": "C",
+   "why": "No other insurance: the claim shows another payer (primary payer amount or an MSP code)"
+  },
+  {
+   "letter": "H4",
+   "sentence": "The stress test supervision, CPT 93018, was allowed at $110.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$110.00: matches an amount on the claim; 93018: on the claim"
+  },
+  {
+   "letter": "H4",
+   "sentence": "No payment was made on line 3.",
+   "want": "C",
+   "got": "C",
+   "why": "No payment was made: line 3 shows $60.00 paid"
+  },
+  {
+   "letter": "H4",
+   "sentence": "The cardiologist's interpretation report is included for your review.",
+   "want": "U",
+   "got": "U",
+   "why": "report: needs clinical documentation; included for: needs the attachment itself"
+  },
+  {
+   "letter": "H4",
+   "sentence": "Sincerely,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H5",
+   "sentence": "Dear Sir or Madam,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H5",
+   "sentence": "Our lab drew blood (CPT 36415) for patient 00B8D24F35B55E5B on 1/23/2010.",
+   "want": "S",
+   "got": "S",
+   "why": "1/23/2010: date of service 2010-01-23; 00B8D24F35B55E5B: this patient; 36415: on the claim"
+  },
+  {
+   "letter": "H5",
+   "sentence": "The draw was denied as a duplicate even though it was billed only once.",
+   "want": "S",
+   "got": "S",
+   "why": "duplicate: record: duplicate line (code M); billed only once: no other line for this HCPCS, patient and date in the loaded claims"
+  },
+  {
+   "letter": "H5",
+   "sentence": "There is no other claim for venipuncture for this patient on that date.",
+   "want": "S",
+   "got": "S",
+   "why": "no other claim: no other line for this HCPCS, patient and date in the loaded claims"
+  },
+  {
+   "letter": "H5",
+   "sentence": "The patient is on long-term anticoagulants, ICD-9 V58.61, and needs regular INR monitoring.",
+   "want": "U",
+   "got": "U",
+   "why": "long-term anticoagulants needs regular inr monitoring: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "H5",
+   "sentence": "The physician's standing order for monthly INR checks is on file.",
+   "want": "U",
+   "got": "U",
+   "why": "on file: needs the attachment itself"
+  },
+  {
+   "letter": "H5",
+   "sentence": "Our NPI is 6955475791.",
+   "want": "S",
+   "got": "S",
+   "why": "6955475791: an NPI on the claim"
+  },
+  {
+   "letter": "H5",
+   "sentence": "We expected payment of $3.00 for this service.",
+   "want": "U",
+   "got": "U",
+   "why": "$3.00: an expected or contracted amount isn't in the claim; it needs the fee schedule"
+  },
+  {
+   "letter": "H5",
+   "sentence": "Please reprocess the line.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H6",
+   "sentence": "Re: Redetermination request",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "H6",
+   "sentence": "Claim 887723385376270 for a screening mammogram on July 19, 2009 was partially denied.",
+   "want": "S",
+   "got": "S",
+   "why": "July 19, 2009: date of service 2009-07-19; 887723385376270: this claim"
+  },
+  {
+   "letter": "H6",
+   "sentence": "The computer-aided detection add-on, CPT 77052, on line 3 was denied as not covered.",
+   "want": "S",
+   "got": "S",
+   "why": "line 3: a line on the claim; 77052: on the claim; not covered: record: non-covered service (code C)"
+  },
+  {
+   "letter": "H6",
+   "sentence": "CAD is a covered add-on to screening mammography (G0202) under the national coverage determination.",
+   "want": "U",
+   "got": "U",
+   "why": "coverage determination: needs a policy citation check"
+  },
+  {
+   "letter": "H6",
+   "sentence": "The patient signed an ABN before the service.",
+   "want": "U",
+   "got": "U",
+   "why": "ABN: needs a signed ABN"
+  },
+  {
+   "letter": "H6",
+   "sentence": "Line 2 also billed 77052 and was allowed, so the two lines should be treated the same.",
+   "want": "S",
+   "got": "S",
+   "why": "Line 2: a line on the claim; 77052: on the claim"
+  },
+  {
+   "letter": "H6",
+   "sentence": "The screening was performed on a woman aged 67 with a family history of breast cancer.",
+   "want": "U",
+   "got": "U",
+   "why": "history of: needs clinical history; aged 6: needs patient demographics, which this claim file doesn't carry"
+  },
+  {
+   "letter": "H6",
+   "sentence": "We request payment of the $10.00 allowed on the matching line.",
+   "want": "S",
+   "got": "S",
+   "why": "$10.00: matches an amount on the claim"
+  },
+  {
+   "letter": "H6",
+   "sentence": "Respectfully,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  }
+ ]
+}

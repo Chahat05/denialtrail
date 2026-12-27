@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "denialtrail"
+version = "0.1.0"
+description = "Group claim denials by root cause with the claim lines as evidence, and flag appeal-letter sentences the claim record doesn't support. Synthetic CMS data, deterministic, no API keys."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Chahat Ajmera", email = "chahatajmera05@gmail.com" }]
+keywords = ["healthcare", "revenue-cycle", "claims", "denials", "appeals", "carc", "medicare", "synpuf", "duckdb", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["duckdb>=1.3"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0,<3", "pydantic>=2.7"]
+dev = ["pytest>=8", "anyio>=4", "mcp>=2.0,<3", "pydantic>=2.7"]
+
+[project.scripts]
+denialtrail = "denialtrail.cli:main"
+denialtrail-mcp = "denialtrail.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/denialtrail"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

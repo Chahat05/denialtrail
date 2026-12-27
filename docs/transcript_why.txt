@@ -1,0 +1,46 @@
+$ denialtrail load
+loaded 50,331 claim lines (25,159 claims, 500 patients, 2008-01-01 to 2010-12-31) from bundled extract: first 500 beneficiaries of CMS DE-SynPUF carrier sample 1A
+
+$ denialtrail why
+denialtrail: why were these claims denied?   25,159 claims, 500 patients, 2008-01-01 to 2010-12-31   [q1]
+  source: bundled extract: first 500 beneficiaries of CMS DE-SynPUF carrier sample 1A
+
+Line status, processing code vs allowed amount   [q2]
+  allowed                                 36,340
+  denied by code, $0 allowed and paid      3,394   <- grouped below
+  conflict: code denied, money > $0        3,316   not counted as denials
+  conflict: code allowed, $0 allowed       7,281   not counted either
+
+Root causes of 3,394 denied lines   [q3]   est. value = median allowed for the same HCPCS [q5]
+  root cause                          lines      est. $  likely CARC           next step            2nd field agrees
+  non-covered service                 1,353     $34,205  CO-96 / PR-96         write off / patient  -
+  'Other' (reason not in the data)    1,152     $28,390  unknown               unknown: pull remit  -
+  reporting-only quality code           723           -  CO-246                nothing to recover   -
+  duplicate line                         58      $1,310  OA-18                 appeal               9/58
+  medical necessity                      55      $1,095  CO-50                 appeal               -
+  another payer is primary (MSP)         33      $1,040  CO-22                 rebill other payer   1/33
+  CLIA certification                     17        $435  CO-16 + MA120 (or B7) fix + resubmit       5/17
+  benefits exhausted                      2         $70  PR-119                write off / patient  -
+  bundled into another service            1           -  CO-97                 write off / patient  0/1
+  likely CARC is a crosswalk from the Medicare processing code, not read from a remit
+
+By next step (a duplicate with a paid twin counts as a write-off)   [q6]
+  write off / patient      1,365 lines     $34,505
+  unknown: pull remit      1,152 lines     $28,390
+  nothing to recover         723 lines           -
+  appeal                     104 lines      $2,175
+  rebill other payer          33 lines      $1,040
+  fix + resubmit              17 lines        $435
+
+Work these first (appeal, fix or rebill; duplicates with a paid twin left out)   [q7]
+  claim 887673386226619 line 1  2009-09-19  A0428  another payer is primary (MSP)  no line dx   est $100
+  claim 887013387311717 line 1  2008-10-21  99222  medical necessity               dx 78651     est $70
+  claim 887093386106667 line 1  2008-09-17  99253  another payer is primary (MSP)  no line dx   est $70
+  claim 887463385517212 line 1  2010-05-13  99204  another payer is primary (MSP)  dx 55090     est $70
+  claim 887473388918460 line 1  2009-06-01  99232  duplicate line                  dx 45340     est $70
+
+careful: 3,316 lines carry a denial code but an allowed or paid amount above $0 [q8], most often code O (1,688).
+  In real Medicare carrier files a denied line has $0 allowed (UMN RDSH guide). DE-SynPUF synthesizes
+  fields separately, so they disagree here. denialtrail won't call those lines denials.
+
+8 queries. See one: denialtrail sql q3

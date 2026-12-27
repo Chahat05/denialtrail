@@ -1,0 +1,378 @@
+{
+ "set": "held-out 2",
+ "sentences": 52,
+ "should_flag": 15,
+ "flag_recall": 1.0,
+ "flag_precision": 0.9375,
+ "missed": 0,
+ "false_flags": 1,
+ "contradicted_found": 2,
+ "contradicted_total": 2,
+ "exact": 0.9038461538461539,
+ "rows": [
+  {
+   "letter": "G1",
+   "sentence": "Dear Claims Review Team,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G1",
+   "sentence": "We are requesting review of claim 887783386726150, line 2, for date of service 09/19/2009.",
+   "want": "S",
+   "got": "S",
+   "why": "09/19/2009: date of service 2009-09-19; 887783386726150: this claim; line 2: a line on the claim"
+  },
+  {
+   "letter": "G1",
+   "sentence": "The arthrocentesis, CPT 20610, was denied for an invalid CLIA certification number.",
+   "want": "S",
+   "got": "S",
+   "why": "20610: on the claim; CLIA: record: CLIA certification (code L)"
+  },
+  {
+   "letter": "G1",
+   "sentence": "This procedure is not a laboratory test and does not require CLIA certification.",
+   "want": "U",
+   "got": "U",
+   "why": "procedure laboratory test require clia certification: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "G1",
+   "sentence": "The patient was also seen for a CT of the cervical spine, CPT 72125, which Medicare allowed at $100.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$100.00: matches an amount on the claim; 72125: on the claim"
+  },
+  {
+   "letter": "G1",
+   "sentence": "The injection was administered to the left knee under ultrasound guidance.",
+   "want": "U",
+   "got": "U",
+   "why": "injection administered left knee under ultrasound: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "G1",
+   "sentence": "Diagnosis code 715.16 supports the injection.",
+   "want": "C",
+   "got": "C",
+   "why": "715.16: claim diagnoses are 185, 1985, V0481, V725"
+  },
+  {
+   "letter": "G1",
+   "sentence": "Please correct the processing and pay line 2.",
+   "want": "N",
+   "got": "S",
+   "why": "line 2: a line on the claim"
+  },
+  {
+   "letter": "G1",
+   "sentence": "Regards,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G2",
+   "sentence": "To whom it may concern,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G2",
+   "sentence": "Claim 887593387540399 includes lumbar spine x-rays (CPT 72100) taken on February 15, 2009.",
+   "want": "S",
+   "got": "S",
+   "why": "February 15, 2009: date of service 2009-02-15; 887593387540399: this claim; 72100: on the claim"
+  },
+  {
+   "letter": "G2",
+   "sentence": "The x-ray line was denied because Blue Cross Blue Shield was listed as the primary payer.",
+   "want": "S",
+   "got": "U",
+   "why": "x-ray blue cross blue shield: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "G2",
+   "sentence": "The patient's Blue Cross coverage terminated on December 31, 2008.",
+   "want": "U",
+   "got": "C",
+   "why": "December 31, 2008: the claim's date of service is 2009-02-15"
+  },
+  {
+   "letter": "G2",
+   "sentence": "Medicare is therefore the primary insurer for this service.",
+   "want": "C",
+   "got": "C",
+   "why": "Medicare is therefore the primary: the claim shows another payer (primary payer amount or an MSP code)"
+  },
+  {
+   "letter": "G2",
+   "sentence": "The nerve conduction study, CPT 95925, was paid $100.00 on the same claim.",
+   "want": "S",
+   "got": "S",
+   "why": "$100.00: matches an amount on the claim; 95925: on the claim"
+  },
+  {
+   "letter": "G2",
+   "sentence": "Manual therapy on line 1 was paid $180.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$180.00: matches an amount on the claim; line 1: a line on the claim"
+  },
+  {
+   "letter": "G2",
+   "sentence": "We ask that the x-ray line be reprocessed with Medicare as primary.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G2",
+   "sentence": "Thank you for your prompt attention.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G3",
+   "sentence": "Hi,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G3",
+   "sentence": "This is about claim 887383386276081 from July 13, 2009.",
+   "want": "S",
+   "got": "S",
+   "why": "July 13, 2009: date of service 2009-07-13; 887383386276081: this claim"
+  },
+  {
+   "letter": "G3",
+   "sentence": "The venipuncture on line 2 (CPT 36415) was rejected as a duplicate.",
+   "want": "S",
+   "got": "S",
+   "why": "line 2: a line on the claim; 36415: on the claim; duplicate: record: duplicate line (code M)"
+  },
+  {
+   "letter": "G3",
+   "sentence": "Only one blood draw was done that day, and it was submitted only once.",
+   "want": "S",
+   "got": "S",
+   "why": "submitted only once: no other line for this HCPCS, patient and date in the loaded claims"
+  },
+  {
+   "letter": "G3",
+   "sentence": "The lipid panel billed on line 1 was paid $20.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$20.00: matches an amount on the claim; line 1: a line on the claim"
+  },
+  {
+   "letter": "G3",
+   "sentence": "The patient's hypothyroidism, ICD-9 244.0, requires lipid monitoring every six months.",
+   "want": "U",
+   "got": "U",
+   "why": "hypothyroidism requires lipid monitoring every six: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "G3",
+   "sentence": "Our phlebotomist documented the single draw in the lab log.",
+   "want": "U",
+   "got": "U",
+   "why": "documented: needs clinical documentation"
+  },
+  {
+   "letter": "G3",
+   "sentence": "Please pay line 2.",
+   "want": "N",
+   "got": "S",
+   "why": "line 2: a line on the claim"
+  },
+  {
+   "letter": "G4",
+   "sentence": "Dear Medicare Appeals,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G4",
+   "sentence": "We disagree with the medical necessity denial on claim 887643389458389.",
+   "want": "S",
+   "got": "S",
+   "why": "887643389458389: this claim; medical necessity: record: medical necessity (code N)"
+  },
+  {
+   "letter": "G4",
+   "sentence": "The services were provided from May 28 to May 30, 2010.",
+   "want": "S",
+   "got": "S",
+   "why": "May 30, 2010: date of service 2010-05-28 to 2010-05-30"
+  },
+  {
+   "letter": "G4",
+   "sentence": "Line 5, CPT 51797, was a urodynamic test ordered for urinary retention.",
+   "want": "U",
+   "got": "U",
+   "why": "ordered: needs clinical documentation"
+  },
+  {
+   "letter": "G4",
+   "sentence": "The patient's diagnosis of nausea with vomiting, ICD-9 787.01, is on the claim.",
+   "want": "S",
+   "got": "S",
+   "why": "787.01: on the claim"
+  },
+  {
+   "letter": "G4",
+   "sentence": "The urologist reviewed the results with the patient on May 29, 2010.",
+   "want": "U",
+   "got": "U",
+   "why": "results: needs clinical documentation"
+  },
+  {
+   "letter": "G4",
+   "sentence": "The office visit on line 1 was allowed at $60.00 with a $60.00 deductible.",
+   "want": "S",
+   "got": "S",
+   "why": "$60.00: matches an amount on the claim; $60.00: matches an amount on the claim; line 1: a line on the claim"
+  },
+  {
+   "letter": "G4",
+   "sentence": "Medicare has no record of other insurance for this patient.",
+   "want": "S",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G4",
+   "sentence": "Please reconsider.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G5",
+   "sentence": "RE: Denied line on claim 887893388710305",
+   "want": "S",
+   "got": "S",
+   "why": "887893388710305: this claim"
+  },
+  {
+   "letter": "G5",
+   "sentence": "Code 3044F was billed on February 6, 2010 and denied as non-covered.",
+   "want": "S",
+   "got": "S",
+   "why": "February 6, 2010: date of service 2010-02-06; 3044F: on the claim; non-covered: record: non-covered service (code C)"
+  },
+  {
+   "letter": "G5",
+   "sentence": "3044F is a quality reporting code and should not have been denied.",
+   "want": "U",
+   "got": "U",
+   "why": "should not have been denied: needs a person to judge it; the claim can't show a denial was wrong"
+  },
+  {
+   "letter": "G5",
+   "sentence": "It reports that the patient's most recent hemoglobin A1c was below 7 percent.",
+   "want": "U",
+   "got": "U",
+   "why": "reports: needs clinical documentation"
+  },
+  {
+   "letter": "G5",
+   "sentence": "The TSH test on line 1, CPT 84443, was allowed at $110.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$110.00: matches an amount on the claim; line 1: a line on the claim; 84443: on the claim"
+  },
+  {
+   "letter": "G5",
+   "sentence": "The patient was diagnosed with hypothyroidism, ICD-9 244.9.",
+   "want": "S",
+   "got": "S",
+   "why": "244.9: on the claim"
+  },
+  {
+   "letter": "G5",
+   "sentence": "We were told by a Medicare representative that this code is payable at $0.00.",
+   "want": "U",
+   "got": "U",
+   "why": "representative: needs a call or correspondence record"
+  },
+  {
+   "letter": "G5",
+   "sentence": "Kindly reprocess the line.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G6",
+   "sentence": "Dear Reviewer,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G6",
+   "sentence": "Claim 887023386379471 for December 21, 2008 had two lines denied.",
+   "want": "S",
+   "got": "S",
+   "why": "December 21, 2008: date of service 2008-12-21; 887023386379471: this claim"
+  },
+  {
+   "letter": "G6",
+   "sentence": "Line 2, code 4048F, was denied as bundled into the joint injection.",
+   "want": "U",
+   "got": "U",
+   "why": "bundled: the record's code is 'Other' (reason not in the data) (code O); the claim file doesn't say why"
+  },
+  {
+   "letter": "G6",
+   "sentence": "The joint injection itself, CPT 20610, was paid $140.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$140.00: matches an amount on the claim; 20610: on the claim"
+  },
+  {
+   "letter": "G6",
+   "sentence": "Line 3 has no procedure code and appears to be a billing error on our side.",
+   "want": "U",
+   "got": "U",
+   "why": "procedure appears billing error side: says more than the claim record holds; a person should confirm these words"
+  },
+  {
+   "letter": "G6",
+   "sentence": "The patient has osteoarthritis of the knee, ICD-9 715.16.",
+   "want": "S",
+   "got": "S",
+   "why": "715.16: on the claim"
+  },
+  {
+   "letter": "G6",
+   "sentence": "Our coder confirmed with the payer that 4048F should be paid separately.",
+   "want": "U",
+   "got": "U",
+   "why": "confirmed with: needs a call or correspondence record; should be paid: needs a person to judge it; the claim can't show a denial was wrong"
+  },
+  {
+   "letter": "G6",
+   "sentence": "We would appreciate a corrected remittance.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "G6",
+   "sentence": "Sincerely,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  }
+ ]
+}

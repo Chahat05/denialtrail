@@ -1,0 +1,392 @@
+{
+ "set": "dev",
+ "sentences": 54,
+ "should_flag": 20,
+ "flag_recall": 1.0,
+ "flag_precision": 1.0,
+ "missed": 0,
+ "false_flags": 0,
+ "contradicted_found": 5,
+ "contradicted_total": 6,
+ "exact": 0.9814814814814815,
+ "rows": [
+  {
+   "letter": "D1",
+   "sentence": "Dear Medicare Redetermination Unit,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D1",
+   "sentence": "We are writing to appeal the denial of claim 887723387430462 for services provided on January 24, 2009.",
+   "want": "S",
+   "got": "S",
+   "why": "January 24, 2009: date of service 2009-01-24; 887723387430462: this claim"
+  },
+  {
+   "letter": "D1",
+   "sentence": "Line 4, CPT 97012 (mechanical traction), was denied as not medically necessary.",
+   "want": "S",
+   "got": "S",
+   "why": "Line 4: a line on the claim; 97012: on the claim; medically necessary: record: medical necessity (code N)"
+  },
+  {
+   "letter": "D1",
+   "sentence": "The patient has a documented history of lumbar disc displacement with radiating pain that failed six weeks of conservative therapy.",
+   "want": "U",
+   "got": "U",
+   "why": "documented: needs clinical documentation; history of: needs clinical history"
+  },
+  {
+   "letter": "D1",
+   "sentence": "The treating physician, NPI 4335644251, ordered traction as part of a structured treatment plan.",
+   "want": "U",
+   "got": "U",
+   "why": "ordered: needs clinical documentation; treatment plan: needs clinical history"
+  },
+  {
+   "letter": "D1",
+   "sentence": "The line carries ICD-9 diagnosis 722.0.",
+   "want": "S",
+   "got": "S",
+   "why": "722.0: on the claim"
+  },
+  {
+   "letter": "D1",
+   "sentence": "Traction was billed at $85.00 for this date of service.",
+   "want": "U",
+   "got": "U",
+   "why": "$85.00: billed charges aren't in this claim file (only allowed, paid, deductible, coinsurance, primary payer)"
+  },
+  {
+   "letter": "D1",
+   "sentence": "Medicare is the patient's primary insurance for this visit.",
+   "want": "S",
+   "got": "S",
+   "why": "Medicare is the patient's primary: no primary payer amount or MSP code on the claim"
+  },
+  {
+   "letter": "D1",
+   "sentence": "Progress notes and the plan of care are enclosed.",
+   "want": "U",
+   "got": "U",
+   "why": "Progress notes: needs clinical documentation; enclosed: needs the attachment itself"
+  },
+  {
+   "letter": "D1",
+   "sentence": "We respectfully request that you reverse the denial and reprocess the line for payment.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D1",
+   "sentence": "Sincerely,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D2",
+   "sentence": "To whom it may concern:",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D2",
+   "sentence": "This letter requests reconsideration of claim 887023386214341 for beneficiary 003661BEC7CFF115.",
+   "want": "S",
+   "got": "S",
+   "why": "887023386214341: this claim; 003661BEC7CFF115: this patient"
+  },
+  {
+   "letter": "D2",
+   "sentence": "The office visit, CPT 99213, on 07/06/2010 was denied as a duplicate.",
+   "want": "S",
+   "got": "S",
+   "why": "07/06/2010: date of service 2010-07-06; 99213: on the claim; duplicate: record: duplicate line (code M)"
+  },
+  {
+   "letter": "D2",
+   "sentence": "This visit was billed only once and is not a duplicate of any other service.",
+   "want": "C",
+   "got": "C",
+   "why": "billed only once: same patient, HCPCS and date also on claim 887023386214341 line 3"
+  },
+  {
+   "letter": "D2",
+   "sentence": "The patient was seen for a separate problem later the same day, which is why modifier 25 should apply.",
+   "want": "U",
+   "got": "U",
+   "why": "modifier: needs units, modifiers or time, which this claim file doesn't carry"
+  },
+  {
+   "letter": "D2",
+   "sentence": "The claim also included J1040, which was paid.",
+   "want": "S",
+   "got": "S",
+   "why": "J1040: on the claim"
+  },
+  {
+   "letter": "D2",
+   "sentence": "The diagnosis on the claim was 286.9.",
+   "want": "S",
+   "got": "S",
+   "why": "286.9: on the claim"
+  },
+  {
+   "letter": "D2",
+   "sentence": "No payment was received for the denied line.",
+   "want": "S",
+   "got": "S",
+   "why": "No payment was received: line 1 paid $0"
+  },
+  {
+   "letter": "D2",
+   "sentence": "Please reprocess this line at your earliest convenience.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D2",
+   "sentence": "Thank you.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D3",
+   "sentence": "Re: appeal for claim 887093386611605, date of service August 7, 2010.",
+   "want": "S",
+   "got": "S",
+   "why": "August 7, 2010: date of service 2010-08-07; 887093386611605: this claim"
+  },
+  {
+   "letter": "D3",
+   "sentence": "Line 1 for CPT 99213 was denied because Medicare records show another payer is primary.",
+   "want": "S",
+   "got": "S",
+   "why": "Line 1: a line on the claim; 99213: on the claim; other payer: record: another payer is primary (MSP) (code T)"
+  },
+  {
+   "letter": "D3",
+   "sentence": "The patient has no other insurance and Medicare should be billed as primary.",
+   "want": "C",
+   "got": "C",
+   "why": "no other insurance: the claim shows another payer (primary payer amount or an MSP code)"
+  },
+  {
+   "letter": "D3",
+   "sentence": "Our billing staff called the Medicare contact center and a representative confirmed the coverage on file was out of date.",
+   "want": "U",
+   "got": "U",
+   "why": "called: needs a call or correspondence record; on file: needs the attachment itself"
+  },
+  {
+   "letter": "D3",
+   "sentence": "The patient's hypertension, ICD-9 401.9, was managed at this visit.",
+   "want": "S",
+   "got": "S",
+   "why": "401.9: on the claim"
+  },
+  {
+   "letter": "D3",
+   "sentence": "A lab panel, CPT 80053, was also performed and paid.",
+   "want": "S",
+   "got": "S",
+   "why": "80053: on the claim"
+  },
+  {
+   "letter": "D3",
+   "sentence": "We ask that line 1 be paid in full at the Medicare rate of $65.00.",
+   "want": "C",
+   "got": "U",
+   "why": "$65.00: an expected or contracted amount isn't in the claim; it needs the fee schedule"
+  },
+  {
+   "letter": "D3",
+   "sentence": "Best regards,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D4",
+   "sentence": "Dear Reviewer,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D4",
+   "sentence": "Claim 887803387285359 included a thyroid test, CPT 84443, on 2/27/2009.",
+   "want": "S",
+   "got": "S",
+   "why": "2/27/2009: date of service 2009-02-27; 887803387285359: this claim; 84443: on the claim"
+  },
+  {
+   "letter": "D4",
+   "sentence": "The line was denied for a missing CLIA number.",
+   "want": "S",
+   "got": "S",
+   "why": "CLIA: record: CLIA certification (code L)"
+  },
+  {
+   "letter": "D4",
+   "sentence": "Our laboratory holds a valid CLIA certificate, number 05D1234567.",
+   "want": "U",
+   "got": "U",
+   "why": "certificate: needs provider credentials"
+  },
+  {
+   "letter": "D4",
+   "sentence": "The test was ordered to monitor the patient's thyroid function.",
+   "want": "U",
+   "got": "U",
+   "why": "ordered: needs clinical documentation"
+  },
+  {
+   "letter": "D4",
+   "sentence": "The diagnosis code for the test was 244.9.",
+   "want": "C",
+   "got": "C",
+   "why": "244.9: claim diagnoses are 2724, 4019, 71590"
+  },
+  {
+   "letter": "D4",
+   "sentence": "The rendering provider NPI is 1770846928 and our tax ID is 78-2542170.",
+   "want": "S",
+   "got": "S",
+   "why": "78-2542170: a TIN on the claim; 1770846928: an NPI on the claim"
+  },
+  {
+   "letter": "D4",
+   "sentence": "The comprehensive metabolic panel on line 1 was paid $42.00.",
+   "want": "C",
+   "got": "C",
+   "why": "$42.00: no allowed, paid, deductible, coinsurance or primary payer amount on this claim (or their totals) is $42.00"
+  },
+  {
+   "letter": "D4",
+   "sentence": "Please accept this corrected information and reprocess the claim.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D5",
+   "sentence": "We are requesting a redetermination for claim 887903388436991, line 4.",
+   "want": "S",
+   "got": "S",
+   "why": "887903388436991: this claim; line 4: a line on the claim"
+  },
+  {
+   "letter": "D5",
+   "sentence": "The lipid panel, CPT 80061, performed on March 4, 2008 was denied as a duplicate service.",
+   "want": "S",
+   "got": "S",
+   "why": "March 4, 2008: date of service 2008-03-04; 80061: on the claim; duplicate: record: duplicate line (code M)"
+  },
+  {
+   "letter": "D5",
+   "sentence": "Our records show this test was not previously billed for this date.",
+   "want": "C",
+   "got": "C",
+   "why": "was not previously billed: same patient, HCPCS and date also on claim 887903388436991 line 2"
+  },
+  {
+   "letter": "D5",
+   "sentence": "The patient is diabetic, ICD-9 250.02, and lipid monitoring is required by clinical guidelines.",
+   "want": "U",
+   "got": "U",
+   "why": "guidelines: needs a policy citation check"
+  },
+  {
+   "letter": "D5",
+   "sentence": "The test was repeated because the first specimen was hemolyzed.",
+   "want": "U",
+   "got": "U",
+   "why": "because: gives a clinical or operational reason the claim can't show"
+  },
+  {
+   "letter": "D5",
+   "sentence": "Medicare paid $10.00 for the metabolic panel on this claim.",
+   "want": "S",
+   "got": "S",
+   "why": "$10.00: matches an amount on the claim"
+  },
+  {
+   "letter": "D5",
+   "sentence": "We appreciate your review.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D6",
+   "sentence": "Dear Medicare Contractor,",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  },
+  {
+   "letter": "D6",
+   "sentence": "We are appealing the denial of fundus photography, CPT 92250, on claim 887233389282840 dated 11/17/2009.",
+   "want": "S",
+   "got": "S",
+   "why": "11/17/2009: date of service 2009-11-17; 887233389282840: this claim; 92250: on the claim"
+  },
+  {
+   "letter": "D6",
+   "sentence": "The service was denied as non-covered.",
+   "want": "S",
+   "got": "S",
+   "why": "non-covered: record: non-covered service (code C)"
+  },
+  {
+   "letter": "D6",
+   "sentence": "Fundus photography is a covered benefit for patients with glaucoma under Medicare policy.",
+   "want": "U",
+   "got": "U",
+   "why": "is a covered benefit: needs a policy citation check"
+  },
+  {
+   "letter": "D6",
+   "sentence": "The patient's diagnosis of open-angle glaucoma, ICD-9 365.11, was documented at the visit.",
+   "want": "U",
+   "got": "U",
+   "why": "documented: needs clinical documentation"
+  },
+  {
+   "letter": "D6",
+   "sentence": "An ABN was not required because the service is routinely covered.",
+   "want": "U",
+   "got": "U",
+   "why": "ABN: needs a signed ABN"
+  },
+  {
+   "letter": "D6",
+   "sentence": "The eye exam on the same date, CPT 92012, was allowed at $70.00.",
+   "want": "S",
+   "got": "S",
+   "why": "$70.00: matches an amount on the claim; 92012: on the claim"
+  },
+  {
+   "letter": "D6",
+   "sentence": "The drug on line 2, J9035, was also denied in error.",
+   "want": "U",
+   "got": "U",
+   "why": "in error: needs a person to judge it; the claim can't show a denial was wrong"
+  },
+  {
+   "letter": "D6",
+   "sentence": "Please reconsider this decision.",
+   "want": "N",
+   "got": "N",
+   "why": ""
+  }
+ ]
+}
